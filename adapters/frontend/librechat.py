@@ -102,4 +102,4 @@ def ensure_librechat_secrets(data_dir):
     secrets_path.write_text(json.dumps(generated, indent=2), encoding="utf-8")
     os.chmod(secrets_path, 0o600)
     return generated
-    
+
