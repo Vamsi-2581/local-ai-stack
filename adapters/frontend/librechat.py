@@ -9,6 +9,10 @@ from adapters.gateway import (
 
 
 def _openai_base_url(gateway_endpoint):
+    if isinstance(gateway_endpoint, dict):
+        host = gateway_endpoint.get("host", "127.0.0.1")
+        port = gateway_endpoint.get("port", 8080)
+        gateway_endpoint = f"http://{host}:{port}"
     base = gateway_endpoint.rstrip("/")
     if base.endswith("/v1"):
         return base
