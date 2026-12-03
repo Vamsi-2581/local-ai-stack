@@ -83,7 +83,7 @@ class LibreChatFrontendTests(unittest.TestCase):
                         "enabled": True,
                         "provider": "librechat",
                         "spec": {
-                            "provider": "librechat", 
+                            "provider": "librechat",
                             "network": {"host": "127.0.0.1", "port": 3080},
                             "upstream": GATEWAY_URL,
                            "data_dir": data_dir,
@@ -93,7 +93,8 @@ class LibreChatFrontendTests(unittest.TestCase):
                     }
                 ]
             }
-            cmds = executor.build_deployment_commands(librechat_manifest)
+            cmds = executor.build_deployment_commands(librechat_manifest)  # verify librechat.yaml written
+               self.assertTrue(os.path.exists(config_path))     
             self.assertEqual(len(cmds), 3)
             joined = "\n".join(" ".join(c) for c in cmds)
             self.assertIn("ai-stack-librechat-mongo", joined)
