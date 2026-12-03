@@ -1,4 +1,4 @@
-from adapters.frontend.librechat import ensure_librechat_secrets
+from adapters.frontend.librechat import ensure_librechat_secrets, write_librechat_config
 
 
 class DockerExecutor:
@@ -113,7 +113,8 @@ class DockerExecutor:
         spec = service["spec"]
         network = spec["network"]
         secrets_map = ensure_librechat_secrets(spec.get("data_dir", "/workspace/librechat-data"))
-
+                write_librechat_config(spec.get("data_dir", "/workspace/librechat-data"), spec.get("upstream", "http://ai-stack-inference:8000/v1"))
+        
         return [
             "docker", "run",
             "-d",
