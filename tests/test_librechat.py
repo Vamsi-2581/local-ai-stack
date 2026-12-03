@@ -94,7 +94,7 @@ class LibreChatFrontendTests(unittest.TestCase):
                 ]
             }
             cmds = executor.build_deployment_commands(librechat_manifest)  # verify librechat.yaml written
-               self.assertTrue(os.path.exists(config_path))     
+            self.assertTrue(os.path.exists(config_path))     
             self.assertEqual(len(cmds), 3)
             joined = "\n".join(" ".join(c) for c in cmds)
             self.assertIn("ai-stack-librechat-mongo", joined)
